@@ -1,0 +1,22 @@
+@model TaskFormViewModel
+@{
+    ViewData["Title"] = "Sửa công việc";
+}
+<div class="form-page">
+    <a asp-action="Index" class="back-link">← Danh sách công việc</a>
+    <h1>Sửa công việc</h1>
+    <p class="muted">Cập nhật nội dung hoặc trạng thái của công việc.</p>
+    <section class="panel">
+        <form asp-action="Edit" asp-route-id="@Context.Request.RouteValues["id"]" method="post">
+            <partial name="_TaskFields" model="Model" />
+            <div class="checkbox-field">
+                <input asp-for="IsCompleted" />
+                <label asp-for="IsCompleted"></label>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button">Lưu thay đổi</button>
+                <a asp-action="Index" class="button secondary">Hủy</a>
+            </div>
+        </form>
+    </section>
+</div>

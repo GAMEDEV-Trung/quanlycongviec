@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Sổ công việc</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Tasks" asp-action="Index">Sổ công việc</a>
+            <nav aria-label="Điều hướng chính">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Tasks" asp-action="Index">Công việc của tôi</a>
+                }
+                <a asp-controller="Home" asp-action="About">Giới thiệu</a>
+            </nav>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="account">
+                    <span>@User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="logout-button">Đăng xuất</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </header>
+    <main class="container main-content">
+        @if (TempData["Success"] is string message)
+        {
+            <div class="notice" role="status">@message</div>
+        }
+        @RenderBody()
+    </main>
+    @if (ViewContext.RouteData.Values["controller"]?.ToString() != "Account"
+        || ViewContext.RouteData.Values["action"]?.ToString() != "Login")
+    {
+        <footer class="container site-footer">Sổ công việc cá nhân · Chuyên đề thực tế</footer>
+    }
+</body>
+</html>

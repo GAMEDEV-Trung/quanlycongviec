@@ -1,0 +1,24 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+<section class="panel login-panel">
+    <h1>Đăng nhập</h1>
+    <p class="muted">Theo dõi việc học và những công việc hằng ngày của bạn.</p>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <div class="form-group">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" autocomplete="username" required autofocus />
+        </div>
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="button full-width">Đăng nhập</button>
+    </form>
+    <div class="demo-note">
+        <strong>Tài khoản dùng thử</strong>
+        <p>Tên đăng nhập: <code>letrung</code><br />Mật khẩu: <code>Demo@123</code></p>
+    </div>
+</section>

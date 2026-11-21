@@ -1,0 +1,96 @@
+@model TaskListViewModel
+@{
+    ViewData["Title"] = "Công việc của tôi";
+    var today = DateTime.UtcNow.AddHours(7).Date;
+}
+<div class="page-heading">
+    <div>
+        <h1>Công việc của tôi</h1>
+        <p class="muted">Ghi lại những việc cần làm và cập nhật tiến độ mỗi ngày.</p>
+    </div>
+    <a asp-action="Create" class="button">+ Thêm công việc</a>
+</div>
+
+<div class="summary">
+    <div class="summary-item"><span>Tổng công việc</span><strong>@Model.Total</strong></div>
+    <div class="summary-item"><span>Chưa hoàn thành</span><strong>@Model.Pending</strong></div>
+    <div class="summary-item"><span>Đã hoàn thành</span><strong>@Model.Completed</strong></div>
+    <div class="summary-item"><span>Quá hạn</span><strong class="overdue-number">@Model.Overdue</strong></div>
+</div>
+
+<section class="panel list-panel" aria-label="Danh sách công việc">
+    <form asp-action="Index" method="get" class="filter-form">
+        <div class="search-field">
+            <label for="keyword">Tìm công việc</label>
+            <input id="keyword" name="keyword" value="@Model.Keyword" placeholder="Nhập tên công việc..." maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="Status">Trạng thái</label>
+            <select asp-for="Status" name="status">
+                <option value="all">Tất cả</option>
+                <option value="pending">Chưa hoàn thành</option>
+                <option value="completed">Đã hoàn thành</option>
+                <option value="overdue">Quá hạn</option>
+            </select>
+        </div>
+        <button type="submit" class="button secondary">Tìm kiếm</button>
+        <a asp-action="Index" class="reset-link">Bỏ lọc</a>
+    </form>
+    <div class="list-caption">Danh sách công việc <span>(@Model.Tasks.Count)</span></div>
+    @if (Model.Tasks.Count == 0)
+    {
+        <div class="empty-state">
+            <p>Chưa có công việc phù hợp.</p>
+            <a asp-action="Create">Thêm một công việc mới</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Công việc</th><th>Hạn hoàn thành</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model.Tasks)
+                    {
+                        var overdue = !task.IsCompleted && task.DueDate < today;
+                        <tr>
+                            <td class="task-content">
+                                <span class="task-title @(task.IsCompleted ? "task-done" : "")">@task.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(task.Description))
+                                {
+                                    <p class="task-note">@task.Description</p>
+                                }
+                            </td>
+                            <td class="date-cell">@(task.DueDate?.ToString("dd/MM/yyyy") ?? "Chưa đặt hạn")</td>
+                            <td>
+                                @if (task.IsCompleted)
+                                {
+                                    <span class="badge completed">Đã hoàn thành</span>
+                                }
+                                else if (overdue)
+                                {
+                                    <span class="badge overdue">Quá hạn</span>
+                                }
+                                else
+                                {
+                                    <span class="badge pending">Chưa hoàn thành</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="row-actions">
+                                    <form asp-action="ToggleStatus" asp-route-id="@task.Id" method="post">
+                                        <button type="submit" class="text-button">@(task.IsCompleted ? "Làm lại" : "Hoàn thành")</button>
+                                    </form>
+                                    <a asp-action="Edit" asp-route-id="@task.Id">Sửa</a>
+                                    <a asp-action="Delete" asp-route-id="@task.Id" class="danger-link">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

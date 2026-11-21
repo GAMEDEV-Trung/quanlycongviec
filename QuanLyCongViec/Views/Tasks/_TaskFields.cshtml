@@ -1,0 +1,17 @@
+@model TaskFormViewModel
+<div asp-validation-summary="All" class="validation" role="alert"></div>
+<div class="form-group">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" maxlength="100" required autofocus />
+    <small>Tối đa 100 ký tự.</small>
+</div>
+<div class="form-group">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="4" maxlength="1000"></textarea>
+    <small>Có thể để trống, tối đa 1.000 ký tự.</small>
+</div>
+<div class="form-group date-field">
+    <label asp-for="DueDate"></label>
+    <input asp-for="DueDate" type="date" />
+    <small>Có thể để trống nếu chưa có hạn cụ thể.</small>
+</div>

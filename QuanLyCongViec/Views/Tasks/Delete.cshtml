@@ -1,0 +1,21 @@
+@model WorkTask
+@{
+    ViewData["Title"] = "Xóa công việc";
+}
+<div class="form-page">
+    <a asp-action="Index" class="back-link">← Danh sách công việc</a>
+    <h1>Xóa công việc</h1>
+    <section class="panel">
+        <p>Bạn có chắc muốn xóa công việc này không?</p>
+        <div class="delete-preview">
+            <strong>@Model.Title</strong>
+            <p>@(Model.Description ?? "Không có ghi chú.")</p>
+            <small>Hạn hoàn thành: @(Model.DueDate?.ToString("dd/MM/yyyy") ?? "Chưa đặt hạn")</small>
+        </div>
+        <p class="muted">Sau khi xóa, bạn sẽ không thể khôi phục công việc.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions">
+            <button type="submit" class="button danger">Xóa công việc</button>
+            <a asp-action="Index" class="button secondary">Hủy</a>
+        </form>
+    </section>
+</div>

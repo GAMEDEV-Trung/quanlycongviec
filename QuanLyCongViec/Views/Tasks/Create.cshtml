@@ -1,0 +1,18 @@
+@model TaskFormViewModel
+@{
+    ViewData["Title"] = "Thêm công việc";
+}
+<div class="form-page">
+    <a asp-action="Index" class="back-link">← Danh sách công việc</a>
+    <h1>Thêm công việc</h1>
+    <p class="muted">Nhập tên công việc và những thông tin bạn cần ghi nhớ.</p>
+    <section class="panel">
+        <form asp-action="Create" method="post">
+            <partial name="_TaskFields" model="Model" />
+            <div class="form-actions">
+                <button type="submit" class="button">Lưu công việc</button>
+                <a asp-action="Index" class="button secondary">Hủy</a>
+            </div>
+        </form>
+    </section>
+</div>
