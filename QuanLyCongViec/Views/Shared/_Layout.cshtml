@@ -35,10 +35,5 @@
         }
         @RenderBody()
     </main>
-    @if (ViewContext.RouteData.Values["controller"]?.ToString() != "Account"
-        || ViewContext.RouteData.Values["action"]?.ToString() != "Login")
-    {
-        <footer class="container site-footer">Sổ công việc cá nhân · Chuyên đề thực tế</footer>
-    }
 </body>
 </html>
